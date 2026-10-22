@@ -14,8 +14,4 @@ Included:
 - Intervention music design
 - Standardized summary table
 
-Not included:
-
-- `SummaryofKnowledgeBaseData.xlsx`, the original unstandardized master table.
-
 The standardized summary table reflects explicit abbreviation and terminology mappings. Values without an explicit mapping rule were retained as originally recorded.
