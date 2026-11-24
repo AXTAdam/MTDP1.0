@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/music-1126.svg" />
+
+    <!-- 预连接到外部资源 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- 性能优化 Meta 标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="description" content="Music Therapy Knowledge Base - Building a Music-Disease Knowledge Graph for Personalized Music Prescription Applications" />
+    <meta name="theme-color" content="#3880FF" />
+
+    <title>MTKB-Building a Music-Disease Knowledge Graph for Personalized Music Prescription Applications</title>
+
+    <!-- Service Worker 注册 -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('%BASE_URL%sw.js')
+            .then(registration => {
+              console.log('[Service Worker] 注册成功:', registration.scope)
+            })
+            .catch(error => {
+              console.error('[Service Worker] 注册失败:', error)
+            })
+        })
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

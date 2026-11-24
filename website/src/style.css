@@ -1,0 +1,25 @@
+*{
+  margin: 0;
+  padding: 0;
+  
+}
+html,body,#app {
+  width: 100%;
+  height: 100%;
+  /* font-family: 'apple-system', 'BlinkMacSystemFont', 'Roboto', 'Helvetica', 'Arial', 'sans-serif';*/
+  font-family: 'IonEina', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+body {
+  font-family: var(--f-family-text);
+}
+
+:root {
+  --f-family-display: IonEina, "Helvetica Neue", Helvetica, sans-serif;
+  --f-family-text: Inter, "Inter UI", Helvetica, Arial, sans-serif;
+  --f-family-system: apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --f-family-monospace: "SF Mono", "Roboto Mono", Menlo, monospace;
+  --f-family-serif: "Adobe Caslon", Georgia, Times, "Times New Roman", serif;
+  --f-weight-light: 300;
+}
+
