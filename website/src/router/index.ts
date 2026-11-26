@@ -1,11 +1,11 @@
 import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
 
-// 使用路由懒加载优化性能，按需加载组件
+
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     component: () => import('../views/Home.vue'),
-    meta: { preload: true } // 首页预加载
+    meta: { preload: true }
   },
   {
     path: '/browse',
@@ -22,7 +22,7 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/visualization',
     component: () => import('../views/Visualization.vue'),
-    meta: { chunkName: 'visualization' } // 大型图表页面单独chunk
+    meta: { chunkName: 'visualization' }
   },
   {
     path: '/dtool_detail',
@@ -97,11 +97,11 @@ const routes: Array<RouteRecordRaw> = [
   }
 ]
 
-// 创建路由实例
+
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
-  routes, // 路由配置信息
-  // 添加平滑滚动行为
+  routes,
+
   scrollBehavior(to, _from, savedPosition) {
     if (to.path === '/' && to.hash === '#basics') return false
     if (savedPosition) {
@@ -112,4 +112,4 @@ const router = createRouter({
   }
 })
 
-export default router // 导出路由实例
+export default router

@@ -6,9 +6,9 @@ import { defineComponent, h, ref, watch} from 'vue'
 
 const menuOptions: MenuOption[] = [
   {
-    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Preface'),// 通过strong标签加粗，不可点击
+    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Preface'),
     key: 'preface-group',
-    type: 'group', // 作为分组，不可点击
+    type: 'group',
     children: [
       {
         label: () =>
@@ -26,7 +26,7 @@ const menuOptions: MenuOption[] = [
     ]
   },
   {
-    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Usage Instructions'), // 加粗并设置为黑色
+    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Usage Instructions'),
     key: 'usage-instructions-group',
     type: 'group',
     children: [
@@ -98,7 +98,7 @@ const menuOptions: MenuOption[] = [
     ]
   },
   {
-    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Common Issues'), // 加粗并设置为黑色
+    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Common Issues'),
     key: 'common-issues-group',
     type: 'group',
     children: [
@@ -118,7 +118,7 @@ const menuOptions: MenuOption[] = [
     ]
   },
   {
-    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Thanks'), // 加粗并设置为黑色
+    label: () => h('strong', { style: 'font-weight: bold; color: black;' }, 'Thanks'),
     key: 'thanks-group',
     type: 'group',
     children: [
@@ -145,7 +145,7 @@ export default defineComponent({
 
     const selectedKey = ref(route.name as string)
 
-    // 监听路由变化，更新 selectedKey 的值
+
     watch(route, () => {
       selectedKey.value = route.name as string
     })
@@ -161,24 +161,24 @@ export default defineComponent({
 
 <template>
   <n-space vertical size="large">
-    <!-- 整体布局 -->
+
     <n-layout has-sider style="width: 100%; margin-left: auto; margin-right: auto;">
-      <!-- 左侧悬浮菜单栏 -->
+
       <n-layout-sider width="300" style="position: fixed; top: 0; left: 10%; margin-left: 100px; height: 100vh; padding-top: 200px; height: 1000px; display: flex; justify-content: center; align-items: center;">
-        
-          <n-menu 
-          :options="menuOptions" 
+
+          <n-menu
+          :options="menuOptions"
           v-model:value="selectedKey"
           accordion
           />
 
-        
+
       </n-layout-sider>
 
-      <!-- 右侧内容区域 -->
+
       <n-layout style="margin-left: 250px; padding: 24px">
         <n-layout-content style="background-color: #fff; padding: 20px;">
-          <!-- 路由视图 -->
+
           <router-view></router-view>
         </n-layout-content>
       </n-layout>
@@ -186,9 +186,9 @@ export default defineComponent({
   </n-space>
 </template>
 
-<!-- scoped关键词是限定样式的作用范围 -->
+
 <style scoped>
-/* 设置整个页面的背景色和基本布局 */
+
 n-layout {
   background-color: #f4f4f5;
 }

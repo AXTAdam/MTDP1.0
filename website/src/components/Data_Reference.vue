@@ -57,28 +57,28 @@ const create_ReferenceColumns = ({
 export default defineComponent({
   setup() {
     const reference_data = ref<ReferenceType[]>([]);
-    
-    // 读取 JSON 数据
+
+
     onMounted(async () => {
-      console.log("开始读取Data_Reference");
+
       const R_response = await fetch(`${import.meta.env.BASE_URL}data/Display_reference.json`);
       reference_data.value = await R_response.json();
-      console.log("结束读取Data_Reference");
+
     });
 
-    // 导出 CSV
+
     const downloadCsv = () => {
       const csvContent = convertToCsv(reference_data.value);
       triggerDownload(csvContent, 'raw_reference_data.csv');
     };
 
     const exportSorterAndFilterCsv = () => {
-      const filteredData = reference_data.value; // 根据需要获取过滤后的数据
+      const filteredData = reference_data.value;
       const csvContent = convertToCsv(filteredData);
       triggerDownload(csvContent, 'filtered_reference_data.csv');
     };
 
-    // 将数据转换为 CSV 格式
+
     const convertToCsv = (data: ReferenceType[]): string => {
       const headers = ['Title', 'Auther', 'Journal', 'Year', 'Pubmed'];
       const rows = data.map(item => [
@@ -89,12 +89,12 @@ export default defineComponent({
         item.pubmed
       ]);
 
-      // 拼接 CSV 字符串
+
       const csvRows = [headers.join(','), ...rows.map(row => row.join(','))];
       return csvRows.join('\n');
     };
 
-    // 触发 CSV 文件下载
+
     const triggerDownload = (csvContent: string, filename: string) => {
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);

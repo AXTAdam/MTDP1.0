@@ -12,9 +12,9 @@
           <br>
         </h1>
 
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- New Content: Introduction to MTDP -->
         <h2 style="margin-top: 30px;">What's Music Therapy?</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
@@ -22,9 +22,9 @@
         </n-text>
 
         <img src="../assets/figure1.png" alt="" style="width: 100%;height: auto;">
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- What's MTDP Section -->
         <h2 style="margin-top: 30px;">What's Music Therapy Data Platform (MTDP)?</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
@@ -32,7 +32,7 @@
         </n-text>
 
         <n-alert title="Important Reminders" type="success" style="margin-top: 30px;">
-          <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">  
+          <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           <ol>
                 <li>The effectiveness of music therapy is still under discussion in the academic community. Patients with a history of psychiatric or neurological disorders, or those with relevant concerns, should seek assistance from a qualified physician.</li>
                 <li>The MTDP knowledge base is actively maintained, and there may be modifications to correct errors and periodic updates to the database.</li>
@@ -42,15 +42,15 @@
           </n-text>
         </n-alert>
 
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- Start Reading the Document Section -->
         <h2 style="margin-top: 30px;">Q&A</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Welcome to the MTDP project Wiki, which provides the E-R diagram of the MTDP knowledge base, methods for downloading MTDP data, instructions for using the Digital Tool, and more.
         </n-text>
-  
+
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Before using MTDP, please be sure to carefully read the relevant sections. A clear understanding of the various components and functionalities of MTDP is essential to effectively utilize the MTDP Digital Tool to achieve your desired outcomes.
         </n-text>
@@ -65,8 +65,8 @@
       </div>
     </n-layout-content>
   </template>
-  
-<!-- scoped关键词是限定样式的作用范围 -->
+
+
 <style scoped>
 h2{
   font-size: 24px;

@@ -14,15 +14,15 @@
     "noEmit": true,
     "jsx": "preserve",
 
-    /* Linting - 逐步启用严格模式 */
-    "strict": true, // 启用严格模式
-    "noUnusedLocals": true, // 检查未使用的本地变量
-    "noUnusedParameters": true, // 检查未使用的参数
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true, // 禁止隐式 any 类型
-    "strictNullChecks": true, // 严格空值检查
-    "noImplicitReturns": true, // 函数必须有返回值
-    "noUncheckedIndexedAccess": true // 索引访问检查
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
   "references": [{ "path": "./tsconfig.node.json" }]

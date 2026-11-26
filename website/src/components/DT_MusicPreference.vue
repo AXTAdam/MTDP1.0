@@ -7,7 +7,7 @@
 <n-space vertical size="large" class="container">
 
 <n-layout-content style="display: flex; justify-content: center; align-items: center; padding: 24px; position: relative;width: 710px;margin-left: auto; margin-right: auto;">
-  
+
   <div style="padding-top: 100px;">
 
 
@@ -60,7 +60,7 @@
 
 
 
-    
+
     <img src="../assets/er.png" alt="Description of image" style="width: 100%;height: auto;">
 
     <h2>
@@ -73,13 +73,13 @@
       E-mail:cmbd_admin@163.com
     </p>
 
-    
+
   </div>
 </n-layout-content>
 </n-space>
 </template>
 
-<!-- scoped关键词是限定样式的作用范围 -->
+
 <style scoped>
 h2{
   font-size: 24px;

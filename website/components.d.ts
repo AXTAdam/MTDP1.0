@@ -19,6 +19,7 @@ declare module 'vue' {
     DT_Thanks: typeof import('./src/components/DT_Thanks.vue')['default']
     DT_Troubleshooting: typeof import('./src/components/DT_Troubleshooting.vue')['default']
     DT_WritingHeader: typeof import('./src/components/DT_WritingHeader.vue')['default']
+    MatchedArticles: typeof import('./src/components/MatchedArticles.vue')['default']
     NAlert: typeof import('naive-ui')['NAlert']
     NButton: typeof import('naive-ui')['NButton']
     NCard: typeof import('naive-ui')['NCard']
@@ -35,8 +36,6 @@ declare module 'vue' {
     NLayoutHeader: typeof import('naive-ui')['NLayoutHeader']
     NLayoutSider: typeof import('naive-ui')['NLayoutSider']
     NMenu: typeof import('naive-ui')['NMenu']
-    NRadio: typeof import('naive-ui')['NRadio']
-    NRadioGroup: typeof import('naive-ui')['NRadioGroup']
     NScrollbar: typeof import('naive-ui')['NScrollbar']
     NSelect: typeof import('naive-ui')['NSelect']
     NSpace: typeof import('naive-ui')['NSpace']
@@ -47,6 +46,4 @@ declare module 'vue' {
     NText: typeof import('naive-ui')['NText']
     Questionnaire_tool: typeof import('./src/components/Questionnaire_tool.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
-    RouterView: typeof import('vue-router')['RouterView']
-  }
-}
+    Rout

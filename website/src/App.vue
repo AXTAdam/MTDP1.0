@@ -71,7 +71,7 @@ export default defineComponent({
     const router = useRouter()
     const loadingBar = useLoadingBar()
 
-    // 路由守卫：添加加载进度条
+
     router.beforeEach(() => {
       loadingBar.start()
     })
@@ -219,7 +219,7 @@ export default defineComponent({
               </nav>
             </n-layout-header>
             <div class="content-container">
-              <!-- 路由过渡动画 -->
+
               <router-view v-slot="{ Component }">
                 <transition name="fade-slide" mode="out-in">
                   <component :is="Component" />
@@ -237,7 +237,7 @@ export default defineComponent({
           </div>
         <n-layout-footer class="footer">
             <div class="footer-container">
-              <img src="./assets/west china hospital.png" style="height: 2em;margin-right: 10px;" alt="Logo" />
+
               <div style="font-size: 12px;color: #a1aab8;">
                 Institutes for Systems Genetics, West China Hospital
                 <br>
@@ -270,37 +270,37 @@ html, body {
 
 .content-container {
   flex: 1;
-  padding: 16px; /* 可选：添加内容容器的内边距 */
+  padding: 16px;
 }
 
 .logo {
-  height: 2em; /* 设置logo的高度为2em */
-  padding: 0em; /* 设置logo的内边距为0em */
-  will-change: filter; /* 声明filter属性将会被改变 */
-  transition: filter 300ms; /* 设置过渡效果，当filter属性改变时，过渡时间为300毫秒 */
+  height: 2em;
+  padding: 0em;
+  will-change: filter;
+  transition: filter 300ms;
 }
 
 .logo:hover {
-  filter: drop-shadow(0 0 2em #242424); /* 当鼠标悬停在logo上时，添加一个2em的阴影效果，颜色为#242424 */
+  filter: drop-shadow(0 0 2em #242424);
 }
 
-/* 普通状态 */
+
 .navi {
   color: #3d3d3d;
   font-weight: bold;
-  transition: color 0.3s ease, transform 0.3s ease; /* 平滑过渡 */
+  transition: color 0.3s ease, transform 0.3s ease;
   position: relative;
-  display: inline-block; /* 使下划线动画有效 */
+  display: inline-block;
 }
 
-/* 悬停状态 */
+
 .navi:hover {
-  color: #3880FF; /* 鼠标悬停时的颜色 */
-  transform: translateY(-2px); /* 悬停时文字轻微向上移动 */
-  text-shadow: 0px 4px 10px rgba(56, 128, 255, 0.4); /* 悬停时的文字阴影 */
+  color: #3880FF;
+  transform: translateY(-2px);
+  text-shadow: 0px 4px 10px rgba(56, 128, 255, 0.4);
 }
 
-/* 悬停时的下划线动画 */
+
 .navi::before {
   content: '';
   position: absolute;
@@ -308,23 +308,23 @@ html, body {
   bottom: -4px;
   width: 0;
   height: 2px;
-  background-color: #3880FF; /* 下划线颜色 */
+  background-color: #3880FF;
   transition: width 0.3s ease;
 }
 
-/* 鼠标悬停时下划线展开 */
+
 .navi:hover::before {
   width: 100%;
 }
 
-/* 激活状态 */
+
 .active .navi {
-  color: #3880FF; /* 激活状态的按钮文字颜色 */
-  font-weight: bold; /* 激活状态的按钮文字加粗 */
+  color: #3880FF;
+  font-weight: bold;
   position: relative;
 }
 
-/* 激活状态的背景渐变和下划线动画 */
+
 .active .navi::before {
   content: '';
   position: absolute;
@@ -335,12 +335,12 @@ html, body {
   background-color: #3880FF;
 }
 
-/* 激活状态时鼠标悬停的效果 */
+
 .active .navi:hover {
   background: linear-gradient(90deg, rgba(56,128,255,1) 0%, rgba(28,110,209,1) 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent; /* 渐变文字效果 */
-  transform: scale(1.05); /* 激活状态下悬停时轻微放大 */
+  -webkit-text-fill-color: transparent;
+  transform: scale(1.05);
 }
 
 
@@ -349,7 +349,7 @@ body {
 }
 
 .footer {
-  margin-top: auto; /* 确保页脚推到页面底部 */
+  margin-top: auto;
 }
 
 .footer-container {
@@ -381,7 +381,7 @@ audio {
   color:#3880FF
 }
 
-/* 路由过渡动画 */
+
 .fade-slide-enter-active,
 .fade-slide-leave-active {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -397,9 +397,9 @@ audio {
   transform: translateX(-20px);
 }
 
-/* 移动端响应式适配 */
+
 @media (max-width: 768px) {
-  /* 导航栏调整 */
+
   nav {
     padding: 0 20px !important;
     height: auto !important;
@@ -422,12 +422,12 @@ audio {
     font-size: 14px !important;
   }
 
-  /* 隐藏部分导航按钮或调整布局 */
+
   nav ul:last-child li:nth-child(n+4) {
-    display: none; /* 移动端隐藏部分导航 */
+    display: none;
   }
 
-  /* 音乐播放器调整 */
+
   #fixed-player {
     width: 90% !important;
     left: 5% !important;
@@ -439,7 +439,7 @@ audio {
     font-size: 14px !important;
   }
 
-  /* 页脚调整 */
+
   .footer-container {
     padding: 0 20px !important;
     height: auto !important;
@@ -454,7 +454,7 @@ audio {
     padding: 10px !important;
   }
 
-  /* 移动端缩短过渡时间 */
+
   .fade-slide-enter-active,
   .fade-slide-leave-active {
     transition: all 0.2s ease;
@@ -462,26 +462,26 @@ audio {
 }
 
 @media (max-width: 480px) {
-  /* 小屏幕进一步优化 */
+
   .navi {
     font-size: 12px !important;
   }
 
   nav ul:last-child li {
-    display: none; /* 小屏幕隐藏更多导航 */
+    display: none;
   }
 
   nav ul:last-child li:first-child,
   nav ul:last-child li:nth-child(2) {
-    display: block; /* 仅保留主要导航 */
+    display: block;
   }
 
-  /* 内容区域调整 */
+
   .content-container {
     padding: 5px !important;
   }
 
-  /* 页脚进一步优化 */
+
   .footer-container {
     font-size: 10px !important;
   }
@@ -492,7 +492,7 @@ audio {
   }
 }
 
-/* 平板设备优化 */
+
 @media (min-width: 769px) and (max-width: 1024px) {
   nav {
     padding: 0 10% !important;

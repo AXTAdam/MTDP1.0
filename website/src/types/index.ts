@@ -1,6 +1,6 @@
-// Music Therapy Knowledge Base - 全局类型定义
 
-// 疾病数据类型
+
+
 export interface DiseaseType {
   pmid: number
   disease: string
@@ -11,18 +11,18 @@ export interface DiseaseType {
   technique?: string
 }
 
-// 参考文献数据类型
+
 export interface ReferenceType {
   title: string
-  auther: string  // 注意：原始数据中拼写为auther，保持一致
-  author?: string // 可选的正确拼写
+  auther: string
+  author?: string
   journal: string
   year: number
   pubmed: string
   pmid?: number
 }
 
-// 音乐基础干预（MBI）数据类型
+
 export interface MBIType {
   pmid: number
   'Music-based intervention': string
@@ -33,7 +33,7 @@ export interface MBIType {
   tags?: string[]
 }
 
-// 音乐治疗技术（MTT）数据类型
+
 export interface MTTType {
   pmid: number
   technique: string
@@ -41,7 +41,7 @@ export interface MTTType {
   category?: string
 }
 
-// 研究数据类型
+
 export interface StudyType {
   pmid: number
   title: string
@@ -52,7 +52,7 @@ export interface StudyType {
   abstract?: string
 }
 
-// 会话内容数据类型
+
 export interface SessionContentType {
   pmid: number
   content: string
@@ -60,7 +60,7 @@ export interface SessionContentType {
   frequency?: string
 }
 
-// 音乐选择数据类型
+
 export interface MusicSelectionType {
   pmid: number
   music_type: string
@@ -69,14 +69,14 @@ export interface MusicSelectionType {
   title?: string
 }
 
-// 系统层级（System Collections）数据类型
+
 export interface SystemCollectionType {
   pmid: number
   system: string
   description?: string
 }
 
-// ECharts 图表配置类型
+
 export interface EChartOption {
   title: {
     text: string
@@ -118,7 +118,7 @@ export interface EChartOption {
   }>
 }
 
-// Vue Router 元信息类型
+
 export interface RouteMeta {
   preload?: boolean
   chunkName?: string
@@ -126,14 +126,14 @@ export interface RouteMeta {
   description?: string
 }
 
-// API 响应类型
+
 export interface ApiResponse<T = any> {
   code: number
   message: string
   data: T
 }
 
-// 下载文件类型
+
 export interface DownloadableFile {
   filename: string
   url: string
@@ -141,14 +141,14 @@ export interface DownloadableFile {
   mimetype?: string
 }
 
-// 组件 Props 类型
+
 export interface ComponentProps {
   pmids?: string[]
   data?: any[]
   loading?: boolean
 }
 
-// Naive UI DataTable 列类型
+
 export interface DataTableColumn<T = any> {
   title: string
   key: string
@@ -162,5 +162,5 @@ export interface DataTableColumn<T = any> {
   }>
 }
 
-// Naive UI DataTable 列集合类型
+
 export type DataTableColumns<T = any> = DataTableColumn<T>[]

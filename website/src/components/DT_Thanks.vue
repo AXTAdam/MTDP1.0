@@ -14,7 +14,7 @@
 
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
 
 
 
@@ -27,8 +27,8 @@
       </div>
     </n-layout-content>
   </template>
-  
-<!-- scoped关键词是限定样式的作用范围 -->
+
+
 <style scoped>
 h2{
   font-size: 24px;

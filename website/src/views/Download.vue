@@ -11,7 +11,7 @@
 
 </template>
 
-<!-- scoped关键词是限定样式的作用范围 -->
+
 <style scoped>
 
 </style>

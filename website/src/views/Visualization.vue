@@ -1,8 +1,8 @@
-<script lang="ts"> 
+<script lang="ts">
 import { defineComponent, onMounted } from 'vue';
 import echarts from "../../echarts";
 
-// 通用初始化函数
+
 const initChart = (el: HTMLElement | null, option: any) => {
   if (el) {
     const chart = echarts.init(el);
@@ -10,8 +10,8 @@ const initChart = (el: HTMLElement | null, option: any) => {
   }
 };
 
-// 公共配置提取（保留供将来重构使用）
-// TODO: 使用此配置重构所有图表，减少代码重复
+
+
 /*
 const commonPieOptions = {
   backgroundColor: '#f9f9f9',
@@ -82,16 +82,16 @@ export default defineComponent({
         title:{
           text: 'Disease Distribution in Music Therapy Literature Within the Database',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#fff' // 提示框文字颜色
+            color: '#fff'
           },
-          formatter: '{a} <br/>{b}: {c} ({d}%)' // 提示框格式化
+          formatter: '{a} <br/>{b}: {c} ({d}%)'
         },
         legend: {
           type: 'scroll',
@@ -101,24 +101,24 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: [
           {
-            name: 'Disease (Primary Category)', // 名称修正
+            name: 'Disease (Primary Category)',
             type: 'pie',
-            radius: ['40%', '70%'], // 外环和内环半径
-            center: ['50%', '50%'], // 饼图位置
+            radius: ['40%', '70%'],
+            center: ['50%', '50%'],
             avoidLabelOverlap: false,
             itemStyle: {
               borderRadius: 10,
               borderColor: '#f9f9f9',
               borderWidth: 2,
-              shadowColor: 'rgba(0, 0, 0, 0.15)', // 阴影效果
+              shadowColor: 'rgba(0, 0, 0, 0.15)',
               shadowBlur: 10,
               shadowOffsetX: 0,
               shadowOffsetY: 5
@@ -126,24 +126,24 @@ export default defineComponent({
             color: [
               '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272',
               '#fc8452', '#9a60b4', '#ea7ccc'
-            ], // 自定义颜色方案
+            ],
             label: {
               show: true,
               position: 'outside',
-              formatter: '{b}\n{c} ({d}%)', // 标签格式化
-              color: '#333', // 标签文字颜色
-              fontSize: 12, // 标签文字大小
-              fontWeight: 'normal', // 标签文字权重
-              lineHeight: 16 // 行高
+              formatter: '{b}\n{c} ({d}%)',
+              color: '#333',
+              fontSize: 12,
+              fontWeight: 'normal',
+              lineHeight: 16
             },
             labelLine: {
-              show: true, // 显示引导线
-              length: 20, // 引导线第一段长度
-              length2: 15, // 引导线第二段长度
-              smooth: 0.5, // 引导线平滑度
+              show: true,
+              length: 20,
+              length2: 15,
+              smooth: 0.5,
               lineStyle: {
-                color: '#aaa', // 引导线颜色
-                width: 1 // 引导线宽度
+                color: '#aaa',
+                width: 1
               }
             },
             emphasis: {
@@ -155,7 +155,7 @@ export default defineComponent({
               },
               itemStyle: {
                 shadowBlur: 20,
-                shadowColor: 'rgba(0, 0, 0, 0.25)' // 强调样式阴影
+                shadowColor: 'rgba(0, 0, 0, 0.25)'
               }
             },
             data: [{'value': 11, 'name': "Alzheimer's disease"},
@@ -217,16 +217,16 @@ export default defineComponent({
         title:{
           text: 'Distribution of Combined Therapies with Conventional Treatment in Music Therapy Literature',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#f9f9f9' // 提示框文字颜色
+            color: '#f9f9f9'
           },
-          formatter: '{a} <br/>{b}: {c} ({d}%)' // 提示框格式化
+          formatter: '{a} <br/>{b}: {c} ({d}%)'
         },
         legend: {
           type: 'scroll',
@@ -236,24 +236,24 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: [
           {
-            name: 'Combined Therapies with Conventional Treatment', // 名称修正
+            name: 'Combined Therapies with Conventional Treatment',
             type: 'pie',
-            radius: ['40%', '70%'], // 外环和内环半径
-            center: ['50%', '50%'], // 饼图位置
+            radius: ['40%', '70%'],
+            center: ['50%', '50%'],
             avoidLabelOverlap: false,
             itemStyle: {
               borderRadius: 10,
               borderColor: '#f9f9f9',
               borderWidth: 2,
-              shadowColor: 'rgba(0, 0, 0, 0.15)', // 阴影效果
+              shadowColor: 'rgba(0, 0, 0, 0.15)',
               shadowBlur: 10,
               shadowOffsetX: 0,
               shadowOffsetY: 5
@@ -261,24 +261,24 @@ export default defineComponent({
             color: [
               '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272',
               '#fc8452', '#9a60b4', '#ea7ccc'
-            ], // 自定义颜色方案
+            ],
             label: {
               show: true,
               position: 'outside',
-              formatter: '{b}\n{c} ({d}%)', // 标签格式化
-              color: '#333', // 标签文字颜色
-              fontSize: 12, // 标签文字大小
-              fontWeight: 'normal', // 标签文字权重
-              lineHeight: 16 // 行高
+              formatter: '{b}\n{c} ({d}%)',
+              color: '#333',
+              fontSize: 12,
+              fontWeight: 'normal',
+              lineHeight: 16
             },
             labelLine: {
-              show: true, // 显示引导线
-              length: 20, // 引导线第一段长度
-              length2: 15, // 引导线第二段长度
-              smooth: 0.5, // 引导线平滑度
+              show: true,
+              length: 20,
+              length2: 15,
+              smooth: 0.5,
               lineStyle: {
-                color: '#aaa', // 引导线颜色
-                width: 1 // 引导线宽度
+                color: '#aaa',
+                width: 1
               }
             },
             emphasis: {
@@ -290,7 +290,7 @@ export default defineComponent({
               },
               itemStyle: {
                 shadowBlur: 20,
-                shadowColor: 'rgba(0, 0, 0, 0.25)' // 强调样式阴影
+                shadowColor: 'rgba(0, 0, 0, 0.25)'
               }
             },
             data: [{'value': 70, 'name': 'Surgical Therapy'}, {'value': 40, 'name': 'Other Therapy'}, {'value': 31, 'name': 'Rehabilitation Therapy'}, {'value': 31, 'name': 'Standard of Care'}, {'value': 30, 'name': 'Medication Therapy'}, {'value': 14, 'name': 'Physical Therapy'}, {'value': 14, 'name': 'Procedure'}, {'value': 7, 'name': 'Chemotherapy'}, {'value': 5, 'name': 'Radiation Therapy'}, {'value': 1, 'name': 'etoposide combination therapy with either cisplatin or carboplatin'}, {'value': 1, 'name': 'Psysical Therapy'}]
@@ -302,16 +302,16 @@ export default defineComponent({
         title:{
           text: 'Distribution of Combined Therapies with Conventional Treatment in Music Therapy Literature',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#f9f9f9' // 提示框文字颜色
+            color: '#f9f9f9'
           },
-          formatter: '{a} <br/>{b}: {c} ({d}%)' // 提示框格式化
+          formatter: '{a} <br/>{b}: {c} ({d}%)'
         },
         legend: {
           type: 'scroll',
@@ -321,24 +321,24 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: [
           {
-            name: 'Combined Therapies with Conventional Treatment', // 名称修正
+            name: 'Combined Therapies with Conventional Treatment',
             type: 'pie',
-            radius: ['40%', '70%'], // 外环和内环半径
-            center: ['50%', '50%'], // 饼图位置
+            radius: ['40%', '70%'],
+            center: ['50%', '50%'],
             avoidLabelOverlap: false,
             itemStyle: {
               borderRadius: 10,
               borderColor: '#f9f9f9',
               borderWidth: 2,
-              shadowColor: 'rgba(0, 0, 0, 0.15)', // 阴影效果
+              shadowColor: 'rgba(0, 0, 0, 0.15)',
               shadowBlur: 10,
               shadowOffsetX: 0,
               shadowOffsetY: 5
@@ -346,24 +346,24 @@ export default defineComponent({
             color: [
               '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272',
               '#fc8452', '#9a60b4', '#ea7ccc'
-            ], // 自定义颜色方案
+            ],
             label: {
               show: true,
               position: 'outside',
-              formatter: '{b}\n{c} ({d}%)', // 标签格式化
-              color: '#333', // 标签文字颜色
-              fontSize: 12, // 标签文字大小
-              fontWeight: 'normal', // 标签文字权重
-              lineHeight: 16 // 行高
+              formatter: '{b}\n{c} ({d}%)',
+              color: '#333',
+              fontSize: 12,
+              fontWeight: 'normal',
+              lineHeight: 16
             },
             labelLine: {
-              show: true, // 显示引导线
-              length: 20, // 引导线第一段长度
-              length2: 15, // 引导线第二段长度
-              smooth: 0.5, // 引导线平滑度
+              show: true,
+              length: 20,
+              length2: 15,
+              smooth: 0.5,
               lineStyle: {
-                color: '#aaa', // 引导线颜色
-                width: 1 // 引导线宽度
+                color: '#aaa',
+                width: 1
               }
             },
             emphasis: {
@@ -375,7 +375,7 @@ export default defineComponent({
               },
               itemStyle: {
                 shadowBlur: 20,
-                shadowColor: 'rgba(0, 0, 0, 0.25)' // 强调样式阴影
+                shadowColor: 'rgba(0, 0, 0, 0.25)'
               }
             },
             data: [{'value': 70, 'name': 'Surgical Therapy'}, {'value': 40, 'name': 'Other Therapy'}, {'value': 31, 'name': 'Rehabilitation Therapy'}, {'value': 31, 'name': 'Standard of Care'}, {'value': 30, 'name': 'Medication Therapy'}, {'value': 14, 'name': 'Physical Therapy'}, {'value': 14, 'name': 'Procedure'}, {'value': 7, 'name': 'Chemotherapy'}, {'value': 5, 'name': 'Radiation Therapy'}, {'value': 1, 'name': 'etoposide combination therapy with either cisplatin or carboplatin'},{'value': 1, 'name': 'Psysical Therapy'}]
@@ -526,16 +526,16 @@ export default defineComponent({
         title:{
           text: 'Distribution of Combined Therapies with Conventional Treatment in Music Therapy Literature',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#f9f9f9' // 提示框文字颜色
+            color: '#f9f9f9'
           },
-          formatter: '{b}: {c}' // 提示框格式化
+          formatter: '{b}: {c}'
         },
         legend: {
           type: 'scroll',
@@ -545,11 +545,11 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: {
           name: 'Access From',
@@ -846,7 +846,7 @@ export default defineComponent({
               target: "N",
               value: 2
             },
-            
+
             {
               source: "Anxiety Disorders",
               target: "Other Methods",
@@ -862,7 +862,7 @@ export default defineComponent({
               target: "Listening to Music",
               value: 4
             },
-            
+
             {
               source: "Audiological Disorders",
               target: "Specialized Music Therapy Techniques",
@@ -1507,16 +1507,16 @@ export default defineComponent({
         title:{
           text: 'Distribution of Combined Therapies with Conventional Treatment in Music Therapy Literature',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#f9f9f9' // 提示框文字颜色
+            color: '#f9f9f9'
           },
-          formatter: '{a} <br/>{b}: {c} ({d}%)' // 提示框格式化
+          formatter: '{a} <br/>{b}: {c} ({d}%)'
         },
         legend: {
           type: 'scroll',
@@ -1526,11 +1526,11 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: {
           name: 'Access From',
@@ -2159,16 +2159,16 @@ export default defineComponent({
         title:{
           text: 'Distribution of Combined Therapies with Conventional Treatment in Music Therapy Literature',
         },
-        backgroundColor: '#f9f9f9', // 设置背景颜色，提升整体观感
+        backgroundColor: '#f9f9f9',
         tooltip: {
           trigger: 'item',
-          backgroundColor: 'rgba(50, 50, 50, 0.8)', // 更改提示框背景颜色
-          borderColor: '#ccc', // 提示框边框颜色
+          backgroundColor: 'rgba(50, 50, 50, 0.8)',
+          borderColor: '#ccc',
           borderWidth: 1,
           textStyle: {
-            color: '#f9f9f9' // 提示框文字颜色
+            color: '#f9f9f9'
           },
-          formatter: '{a} <br/>{b}: {c} ({d}%)' // 提示框格式化
+          formatter: '{a} <br/>{b}: {c} ({d}%)'
         },
         legend: {
           type: 'scroll',
@@ -2178,11 +2178,11 @@ export default defineComponent({
           bottom: 20,
           textStyle: {
             fontSize: 12,
-            color: '#333' // 图例文字颜色
+            color: '#333'
           },
-          itemWidth: 14, // 图例标记的宽度
-          itemHeight: 14, // 图例标记的高度
-          itemGap: 10 // 图例项之间的间隔
+          itemWidth: 14,
+          itemHeight: 14,
+          itemGap: 10
         },
         series: {
           name: 'Access From',
@@ -2587,13 +2587,13 @@ export default defineComponent({
         }
       };
 
-        // 桑基图、树图等配置可以类似地简化和配置复用
 
-        // 初始化图表
+
+
         initChart(document.getElementById("disease_pie"), option);
         initChart(document.getElementById("intervention_pie"), option2);
         initChart(document.getElementById("combined_pie"), option3);
-        initChart(document.getElementById("sample_pie"), option4); // 这里需要根据实际调整
+        initChart(document.getElementById("sample_pie"), option4);
         initChart(document.getElementById("di_sankey"), option5);
         initChart(document.getElementById("dc_sankey"), option7);
         initChart(document.getElementById("ic_sankey"), option8);
@@ -2619,26 +2619,26 @@ export default defineComponent({
         <div id="disease_pie" style="width: 1800px;height: 800px;margin-top: 50px;"></div>
 
         <div id="intervention_pie" style="width: 1800px;height: 800px;margin-top: 50px;"></div>
-   
+
         <div id="combined_pie" style="width: 1800px;height: 800px;margin-top: 50px;"></div>
 
         <!-- <div id="sample_pie" style="width: 810px;height: 400px;margin-top: 50px;"></div> -->
-      
+
         <div id="di_sankey" style="width: 1800px;height: 1000px;margin-top: 50px;"></div>
 
         <div id="dc_sankey" style="width: 1800px;height: 1000px;margin-top: 50px;"></div>
 
         <div id="ic_sankey" style="width: 1800px;height: 1000px;margin-top: 50px;"></div>
-      
+
         <div id="t_tree" style="width: 1800PX;height: 1200px;margin-top: 50px;"></div>
       </div>
-      
-    </n-layout-content>  
+
+    </n-layout-content>
   </n-layout>
 </n-space>
 </template>
 
-<!-- scoped关键词是限定样式的作用范围 -->
+
 <style scoped>
 
 </style>

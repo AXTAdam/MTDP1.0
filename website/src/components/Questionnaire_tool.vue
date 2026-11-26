@@ -7,7 +7,7 @@
 <n-space vertical size="large" class="container">
 
 <n-layout-content style="display: flex; justify-content: center; align-items: center; padding: 24px; position: relative;width: 710px;margin-left: auto; margin-right: auto;">
-  
+
   <div style="padding-top: 100px;">
 
 
@@ -18,7 +18,7 @@
 
     <!-- <h1 style="font-size: 3.4em; color:#171C24; line-height: 1.1;">
       <a href="http://en.sysbio.org.cn" style="color: inherit; text-decoration: none;">Shen Lab</a>
-      
+
     </h1> -->
 
     <n-alert title="Anxiety" type="info" style="margin-top: 20px;" :bordered="false">
@@ -65,7 +65,7 @@
         </ul>
     </n-alert>
 
-    
+
     <n-alert title="Aggression" type="info" style="margin-top: 20px;" :bordered="false">
         <ul>
             <li><a href="https://psychology-tools.com/test/buss-perry-aggression-questionnaire" target="_blank">Buss Perry Aggression Questionnaire (BPAQ)</a></li>
@@ -88,7 +88,7 @@
             <li><a href="https://psychology-tools.com/test/altman-self-rating-mania-scale" target="_blank">Altman Self-Rating Mania Scale (ASRM)</a></li>
             <li><a href="https://psychology-tools.com/test/young-mania-rating-scale" target="_blank">Young Mania Rating Scale (YMRS)</a></li>
         </ul>
-    </n-alert>  
+    </n-alert>
 
     <n-alert title="Eating Disorders" type="info" style="margin-top: 20px;" :bordered="false">
         <ul>
@@ -163,7 +163,7 @@
 
 
 
-    
+
     <img src="../assets/er.png" alt="Description of image" style="width: 100%;height: auto;">
 
     <h2>
@@ -176,13 +176,13 @@
       E-mail:cmbd_admin@163.com
     </p>
 
-    
+
   </div>
 </n-layout-content>
 </n-space>
 </template>
 
-<!-- scoped关键词是限定样式的作用范围 -->
+
 <style scoped>
 h2{
   font-size: 24px;

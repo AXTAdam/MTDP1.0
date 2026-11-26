@@ -12,17 +12,17 @@
           <br>
         </h1>
 
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- New Content: Introduction to MTDP -->
         <h2 style="margin-top: 30px;">Introduction</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           The music therapy data platform designed and implemented by West China Hospital of Sichuan University provides a knowledge base consisting of disease information tables, Target Group tables, Study tables, Reference information tables, Music Therapeutic Technique tables, Music-based Intervention tables, Session Content tables, Music Selection tables, and more.🎉
         </n-text>
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- What's MTDP Section -->
         <h2 style="margin-top: 30px;">What's MTDP?</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
@@ -30,19 +30,19 @@
         </n-text>
 
         <img src="../assets/figure2-2.png" alt="" style="width: 100%;height: auto;">
-  
+
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Our Music Therapy Platform provides a comprehensive knowledge base that bridges the gaps in existing music therapy literature. By integrating various music theories and validated technologies, we offer personalized music prescriptions for patients and support researchers in designing effective experiments. This platform emphasizes the importance of music selection and proposes innovative concepts such as intervention timing in surgical settings and the combination of music therapy with conventional treatments, ultimately advancing the field of digital therapeutics.
         </n-text>
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- Start Reading the Document Section -->
         <h2 style="margin-top: 30px;">Start Reading the Document</h2>
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Welcome to the MTDP project Wiki, which provides the E-R diagram of the MTDP knowledge base, methods for downloading MTDP data, instructions for using the Digital Tool, and more.
         </n-text>
-  
+
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Before using MTDP, please be sure to carefully read the relevant sections. A clear understanding of the various components and functionalities of MTDP is essential to effectively utilize the MTDP Digital Tool to achieve your desired outcomes.
         </n-text>
@@ -57,8 +57,8 @@
       </div>
     </n-layout-content>
   </template>
-  
-<!-- scoped关键词是限定样式的作用范围 -->
+
+
 <style scoped>
 h2{
   font-size: 24px;

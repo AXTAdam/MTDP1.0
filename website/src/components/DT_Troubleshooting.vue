@@ -14,15 +14,15 @@
 
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <h2 style="margin-top: 30px;">Basics</h2>
 
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
 
-<!-- 
+<!--
         <h2 style="margin-top: 30px;">Music Therapy Association</h2>
-  
+
 
         <p style="font-size: 1.2em; line-height: 1.6;">If you want to learn more about music therapy associations, you can start with the following major organizations.</p>
 
@@ -49,9 +49,9 @@
 
 
 
-  
+
         <!-- <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" /> -->
-  
+
         <!-- Start Reading the Document Section -->
         <h2 style="margin-top: 30px;">Advanced</h2>
         <!-- <p style="font-size: 1.2em; line-height: 1.6;">
@@ -59,7 +59,7 @@
         </p>
 
         <h3 style="margin-top: 30px;">Model & Framework</h3>
-  
+
         <p style="font-size: 1.2em; line-height: 1.6;">
             - <a href="https://pubmed.ncbi.nlm.nih.gov/32050086/">The Therapeutic Music Capacities Model</a> <br>
             - <a href="https://pubmed.ncbi.nlm.nih.gov/35812990/">Theme, Intensity, and Provider/Platform (TIP) Framework</a> <br>
@@ -88,8 +88,8 @@
       </div>
     </n-layout-content>
   </template>
-  
-<!-- scoped关键词是限定样式的作用范围 -->
+
+
 <style scoped>
 h2{
   font-size: 24px;

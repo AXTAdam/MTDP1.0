@@ -4,54 +4,18 @@ We provide the public data tables, figure previews, and LLM-assisted extraction 
  ![Figure 4](figures/preview/Figure4.PNG) 
 ## Repository Contents
 
-```text
-.
-├── code/
-│   └── LLM_Extraction/        # Jupyter notebooks for LLM-assisted full-text extraction
-├── data/                      # Public Excel tables derived from the knowledge database
-├── figures/
-│   ├── preview/               # PNG previews for GitHub display
-│   └── high_resolution/       # High-resolution figure files that are small enough for normal GitHub upload
-├── requirements.txt           # Python dependencies for the extraction notebooks
-└── README.md
-```
+- [Data](data/) contains MTDP1.0.xlsx and eight tables keyed by PubMed ID.
+- [Notebooks](code/LLM_Extraction/) cover full-text extraction, schedule standardization and field validation.
+- [Website](website/) contains the MTDP web application and its public JSON data.
+- [Figures](figures/) contains manuscript figure previews and source-resolution files.
 
+## Data
 
-## Data Files
+The final workbook contains 325 publications and 41 fields. Download the [Data Pack](https://github.com/AXTAdam/MTDP1.0/archive/refs/heads/main.zip) and open the data folder. The [data inventory](data/README.md) lists the workbooks.
 
-The `data/` folder contains the public structured tables:
+## Extraction and Validation
 
-- `1-Disease information.xlsx`
-- `2-Study population characteristics.xlsx`
-- `3-Reference information.xlsx`
-- `4-Study design information.xlsx`
-- `5-Music-baesd intervention design.xlsx`
-- `6-Music therapy-based technologies.xlsx`
-- `7-Session design.xlsx`
-- `8-Intervention music design.xlsx`
-- `SummaryofKnowledgeBaseData_standardized.xlsx`
-
-## LLM-Assisted Extraction Code
-
-The notebooks in `code/LLM_Extraction/` read a spreadsheet, locate PDFs by PMID, extract text from each PDF, send the text to an LLM with field-specific prompts, parse JSON output, and write extracted values back to Excel.
-
-The notebooks are intended for first-pass assisted extraction only. Final database values should be checked manually against the original full texts.
-
-Required user-filled settings inside each notebook:
-
-- `OPENAI_BASE_URL`
-- `OPENAI_API_KEY`
-- `MODEL_NAME`
-- `EXCEL_PATH`
-- `OUTPUT_EXCEL_PATH`
-- `PDF_DIR`
-- `SHEET_NAME`
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+Install the packages in requirements.txt and open the [notebook guide](code/LLM_Extraction/README.md) for input, model and output settings. The public workbooks include manual review against the source publications.
 
 ## Figure Preview
 

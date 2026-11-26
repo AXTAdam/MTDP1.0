@@ -11,9 +11,9 @@ import { dataPackUrl } from "../repository"
           <br>
         </h1>
 
-  
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
         <!-- New Content: Introduction to MTDP -->
 
 
@@ -33,30 +33,30 @@ import { dataPackUrl } from "../repository"
         </n-alert>
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-        
+
         <h2 style="margin-top: 30px;">Download and extract data on this page or the browse page.</h2>
 
         <!-- <p style="font-size: 1.2em; line-height: 1.6;">
             Music therapy is a contemporary field that requires specialized skills and systematic knowledge. After several centuries of development, music therapy today has evolved into a mature and comprehensive applied discipline, encompassing a wide array of application areas and rich theoretical frameworks. As the most widely practiced form of art therapy, music therapy is not only cost-effective but also convenient and efficient.
         </p> -->
-<!-- 
+<!--
         <img src="../assets/figure1.png" alt="" style="width: 100%;height: auto;"> -->
 
-        <img src="../assets/Download_guidance1.png" alt="" style="width: 100%;height: auto;">
-        <img src="../assets/Download_guidance2.png" alt="" style="width: 100%;height: auto;">
-        <img src="../assets/Download_guidance3.png" alt="" style="width: 100%;height: auto;">
-        <n-button 
-        tag="a" :href="dataPackUrl" target="_blank" rel="noopener" 
+        <img src="../assets/Download_guidance1.png" alt="Data Pack in the site navigation" style="width: 100%;height: auto;">
+        <img src="../assets/Download_guidance2.png" alt="Browse table with raw and filtered CSV exports" style="width: 100%;height: auto;">
+        <img src="../assets/Download_guidance3.png" alt="Disease category filter in Browse" style="width: 100%;height: auto;">
+        <n-button
+        tag="a" :href="dataPackUrl" target="_blank" rel="noopener"
         style="margin-bottom: 20px;margin-top: 20px;"
         strong secondary type="primary"
         >
             Download All Data
         </n-button>
-        
-        
-        
+
+
+
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
-  
+
 
 
         <!-- What's MTDP Section -->
@@ -77,7 +77,7 @@ import { dataPackUrl } from "../repository"
         </n-alert>
 
 
-  
+
 
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
@@ -90,8 +90,8 @@ import { dataPackUrl } from "../repository"
       </div>
     </n-layout-content>
   </template>
-  
-<!-- scoped关键词是限定样式的作用范围 -->
+
+
 <style scoped>
 h2{
   font-size: 24px;
