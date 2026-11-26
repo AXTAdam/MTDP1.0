@@ -6,7 +6,7 @@
 <template>
 <n-space vertical size="large" class="container">
 
-<n-layout-content style="display: flex; justify-content: center; align-items: center; padding: 24px; position: relative;width: 710px;margin-left: auto; margin-right: auto;">
+<n-layout-content class="contact-content">
 
   <div style="padding-top: 100px;">
 
@@ -16,23 +16,17 @@
       <br>
     </h1>
 
-    <!-- <h1 style="font-size: 3.4em; color:#171C24; line-height: 1.1;">
-      <a href="http://en.sysbio.org.cn" style="color: inherit; text-decoration: none;">Shen Lab</a>
-
-    </h1> -->
-
     <n-alert title="About us" type="info" style="margin-top: 20px;" :bordered="false">
-      <n-tag round :bordered="false" type="info" style="margin-top: 5px;">
-      Group
-      </n-tag>
-      Shen Lab
-      <br>
-      <n-tag round :bordered="false" type="success" style="margin-top: 5px;">
-      E-mail
-      </n-tag>
-      bairong.shen@scu.edu.cn
-      <br>
-
+      <div class="contact-row">
+        <n-tag round :bordered="false" type="info">Group</n-tag>
+        <a class="institute-link" href="https://isg.wchscu.cn/">
+          Institutes for Systems Genetics, West China Hospital
+        </a>
+      </div>
+      <div class="contact-row">
+        <n-tag round :bordered="false" type="success">E-mail</n-tag>
+        <span>bairong.shen@scu.edu.cn</span>
+      </div>
     </n-alert>
 
     <n-alert title="Contact us" type="success" style="margin-top: 20px;" :bordered="false">
@@ -54,8 +48,6 @@
     </n-alert>
 
 
-    <img src="../assets/er.png" alt="Description of image" style="width: 100%;height: auto;">
-
     <h2>
       Institutes for Systems Genetics, West China Hospital
     </h2>
@@ -75,6 +67,37 @@ E-mail:cmbd_admin@163.com
 
 
 <style scoped>
+.contact-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 758px;
+  margin-inline: auto;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-block: 6px;
+}
+
+.institute-link {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid #acc9e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #185690;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.institute-link:hover { background: #edf5ff; }
+.institute-link:focus-visible { outline: 2px solid #185690; outline-offset: 2px; }
+
 h2{
   font-size: 24px;
   margin-bottom: 0px;

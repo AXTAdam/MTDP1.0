@@ -72,8 +72,8 @@ export default defineComponent({
     const loadingBar = useLoadingBar()
 
 
-    router.beforeEach(() => {
-      loadingBar.start()
+    router.beforeEach(to => {
+      if (to.name !== 'welcome') loadingBar.start()
     })
 
     router.afterEach(() => {
@@ -96,30 +96,23 @@ export default defineComponent({
 
 <template>
   <n-config-provider :theme-overrides="themeOverrides">
-      <div class="page-container">
+      <router-view v-if="$route.name === 'welcome'" />
+      <div v-else-if="$route.matched.length" class="page-container">
         <n-layout class="main-layout">
           <n-scrollbar trigger="none">
             <n-layout-header>
               <nav style="display: flex; align-items: center; justify-content: space-between; background-color: white; padding: 0 16%; height: 70px;">
                 <ul style="display: flex; align-items: center; gap: 20px; list-style: none;">
                   <li>
-                    <!-- <img src="./assets/music-therapy (2).png" class="logo" alt="Logo" /> -->
-                  </li>
-                  <li>
-                    <n-button
-                      text
-                      tag="a"
-                      type="primary"
-                      @click="$router.push('/')"
-                    >
-                      <p class="navi">MTDP</p>
-                    </n-button>
+                    <router-link :to="{ name: 'home' }" class="brand-link" aria-label="MTDP home">
+                      <img src="./assets/mtdp-brand.svg" class="brand-logo" alt="MTDP" />
+                    </router-link>
                   </li>
                   <li>
                     <n-button
                       color="#ECF0F6"
                       size="tiny"
-                      @click="$router.push('/')"
+                      @click="$router.push({ name: 'home' })"
                     >
                       <p class="navi">1.0.3</p>
                     </n-button>
@@ -132,8 +125,8 @@ export default defineComponent({
                       text
                       tag="a"
                       type="primary"
-                      :class="{ active: $route.path === '/' }"
-                      @click="$router.push('/')"
+                      :class="{ active: $route.name === 'home' }"
+                      @click="$router.push({ name: 'home' })"
                     >
                       <p class="navi">Home</p>
                     </n-button>
@@ -273,15 +266,23 @@ html, body {
   padding: 16px;
 }
 
-.logo {
-  height: 2em;
-  padding: 0em;
-  will-change: filter;
-  transition: filter 300ms;
+.brand-link {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin: 0;
+  border-radius: 6px;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #242424);
+.brand-link:focus-visible {
+  outline: 2px solid #3880ff;
+  outline-offset: 2px;
+}
+
+.brand-logo {
+  display: block;
+  height: clamp(44px, 4vw, 54px);
+  width: auto;
 }
 
 

@@ -4,6 +4,12 @@ import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
+    name: 'welcome',
+    component: () => import('../views/Welcome.vue')
+  },
+  {
+    path: '/home',
+    name: 'home',
     component: () => import('../views/Home.vue'),
     meta: { preload: true }
   },
@@ -91,7 +97,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: 'learning-resources',
         name: 'learning-resources',
-        redirect: { path: '/', hash: '#basics' }
+        redirect: { name: 'home', hash: '#basics', force: true }
       }
     ]
   }
@@ -103,13 +109,20 @@ const router = createRouter({
   routes,
 
   scrollBehavior(to, _from, savedPosition) {
-    if (to.path === '/' && to.hash === '#basics') return false
+    if (to.name === 'home' && to.hash === '#basics') return false
     if (savedPosition) {
       return savedPosition
     } else {
       return { top: 0, behavior: 'smooth' }
     }
   }
+})
+
+router.beforeEach(to => {
+  if (to.name === 'welcome' && to.hash === '#basics') {
+    return { name: 'home', hash: to.hash, query: to.query, replace: true, force: true }
+  }
+  return true
 })
 
 export default router
