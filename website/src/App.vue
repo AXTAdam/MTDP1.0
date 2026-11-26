@@ -112,7 +112,7 @@ export default defineComponent({
                       type="primary"
                       @click="$router.push('/')"
                     >
-                      <p class="navi">MTKB</p>
+                      <p class="navi">MTDP</p>
                     </n-button>
                   </li>
                   <li>

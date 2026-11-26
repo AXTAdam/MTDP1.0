@@ -114,19 +114,6 @@ const menuOptions: MenuOption[] = [
             { default: () => 'Q&A' }
           ),
         key: 'troubleshooting'
-      },
-      {
-        label: () =>
-          h(
-            RouterLink,
-            {
-              to: {
-                name: 'learning-resources'
-              }
-            },
-            { default: () => 'Links' }
-          ),
-        key: 'learning-resources'
       }
     ]
   },

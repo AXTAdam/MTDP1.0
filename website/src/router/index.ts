@@ -91,7 +91,7 @@ const routes: Array<RouteRecordRaw> = [
       {
         path: 'learning-resources',
         name: 'learning-resources',
-        component: () => import('../components/DT_MusicTherapyResources.vue')
+        redirect: { path: '/', hash: '#basics' }
       }
     ]
   }
@@ -102,7 +102,8 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes, // 路由配置信息
   // 添加平滑滚动行为
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, _from, savedPosition) {
+    if (to.path === '/' && to.hash === '#basics') return false
     if (savedPosition) {
       return savedPosition
     } else {

@@ -7,8 +7,7 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
-    Data_Disease: typeof import('./src/components/Data_Disease.vue')['default']
-    Data_MBI: typeof import('./src/components/Data_MBI.vue')['default']
+    BrowseTable: typeof import('./src/components/BrowseTable.vue')['default']
     Data_Reference: typeof import('./src/components/Data_Reference.vue')['default']
     DT_DisordersQuestionnaire: typeof import('./src/components/DT_DisordersQuestionnaire.vue')['default']
     DT_DownloadMTDP: typeof import('./src/components/DT_DownloadMTDP.vue')['default']
@@ -20,9 +19,6 @@ declare module 'vue' {
     DT_Thanks: typeof import('./src/components/DT_Thanks.vue')['default']
     DT_Troubleshooting: typeof import('./src/components/DT_Troubleshooting.vue')['default']
     DT_WritingHeader: typeof import('./src/components/DT_WritingHeader.vue')['default']
-    Mselection: typeof import('./src/components/Mselection.vue')['default']
-    Msession: typeof import('./src/components/Msession.vue')['default']
-    Mtechnique: typeof import('./src/components/Mtechnique.vue')['default']
     NAlert: typeof import('naive-ui')['NAlert']
     NButton: typeof import('naive-ui')['NButton']
     NCard: typeof import('naive-ui')['NCard']
@@ -33,7 +29,6 @@ declare module 'vue' {
     NFormItem: typeof import('naive-ui')['NFormItem']
     NGradientText: typeof import('naive-ui')['NGradientText']
     NIcon: typeof import('naive-ui')['NIcon']
-    NIconWrapper: typeof import('naive-ui')['NIconWrapper']
     NLayout: typeof import('naive-ui')['NLayout']
     NLayoutContent: typeof import('naive-ui')['NLayoutContent']
     NLayoutFooter: typeof import('naive-ui')['NLayoutFooter']
@@ -53,6 +48,5 @@ declare module 'vue' {
     Questionnaire_tool: typeof import('./src/components/Questionnaire_tool.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    Study: typeof import('./src/components/Study.vue')['default']
   }
 }

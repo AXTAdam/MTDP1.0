@@ -203,7 +203,7 @@
           </tbody>
         </n-table>
 
-        <h3>MTKB Table</h3>
+        <h3>MTDP Table</h3>
         <n-table striped>
           <thead>
             <tr>
