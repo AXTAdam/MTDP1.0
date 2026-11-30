@@ -20,6 +20,7 @@
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           The music therapy data platform designed and implemented by West China Hospital of Sichuan University provides a knowledge base consisting of disease information tables, Target Group tables, Study tables, Reference information tables, Music Therapeutic Technique tables, Music-based Intervention tables, Session Content tables, Music Selection tables, and more.🎉
         </n-text>
+        <img src="../assets/figure2-2.png" alt="" style="width: 100%;height: auto;">
 
         <hr style="margin: 40px 0; border-top: 1px solid #e0e0e0;" />
 
@@ -29,7 +30,6 @@
             (｡･∀･)ﾉﾞHi there! Welcome to our Music Therapy Data Platform. This is your go-to resource for exploring the healing power of music in various therapeutic contexts. Our knowledge base is sourced from a curated selection of literature on music therapy from the PubMed database, ensuring that the information is standardized for subsequent data analysis and to provide a robust knowledge foundation for large language models. If you're interested in exploring personalized music therapy that suits your individual needs, designing clinical experiments for music therapy or music-based interventions, or seeking the possibilities of integrating music therapy with artificial intelligence...
         </n-text>
 
-        <img src="../assets/figure2-2.png" alt="" style="width: 100%;height: auto;">
 
         <n-text depth="3" style="font-size: 1.2em; line-height: 1.6;">
           Our Music Therapy Platform provides a comprehensive knowledge base that bridges the gaps in existing music therapy literature. By integrating various music theories and validated technologies, we offer personalized music prescriptions for patients and support researchers in designing effective experiments. This platform emphasizes the importance of music selection and proposes innovative concepts such as intervention timing in surgical settings and the combination of music therapy with conventional treatments, ultimately advancing the field of digital therapeutics.

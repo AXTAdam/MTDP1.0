@@ -61,7 +61,6 @@
 
 
 
-    <img src="../assets/er.png" alt="Description of image" style="width: 100%;height: auto;">
 
     <h2>
       Institutes for Systems Genetics, West China Hospital
