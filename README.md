@@ -5,6 +5,7 @@ We provide the public data tables, figure previews, and LLM-assisted extraction 
 ## Repository Contents
 
 - [Data](data/) contains MTDP1.0.xlsx and eight tables keyed by PubMed ID.
+- The [MTDP knowledge graph](knowledge_graph/) includes a Neo4j database and example queries for exploring disease contexts and music intervention designs.
 - [Notebooks](code/LLM_Extraction/) cover full-text extraction, schedule standardization and field validation.
 - [Website](website/) contains the MTDP web application and its public JSON data.
 - [Figures](figures/) contains manuscript figure previews and source-resolution files.
