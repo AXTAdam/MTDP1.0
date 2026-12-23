@@ -24,14 +24,14 @@ The database dump was created and tested with Neo4j 2026.10.2.
 
    If Desktop has already initialized the empty `neo4j` database in this new instance, append `--overwrite-destination=true` to replace that empty database.
 
-4. Start the instance. In Neo4j Query, connect to the `neo4j` database and run each statement in [example_queries.cypher](example_queries.cypher) separately. Select the graph view for the two Figure 4 examples.
+4. Start the instance. In Neo4j Query, connect to the `neo4j` database and run each statement in [example_queries.cypher](example_queries.cypher) separately. Select the graph view for the two Figure 8 examples.
 
 ## Example queries
 
 | Query | Expected result |
 | --- | --- |
-| Graph size | 2,614 nodes, 9 node types, 7,965 relationships and 35 relationship types. |
-| Figure 4b. From disease to intervention | The childhood anxiety study (PMID 23705344) links to a music therapy protocol, its musical activities, provider, setting and dosage. Separate dosage nodes identify the children's music sessions and parent training. |
-| Figure 4c. From intervention to disease | Three protocols combine singing and improvisation, involve a music therapist and take place in an outpatient or clinic setting. Anxiety disorder (PMID 23705344) and chronic pain (PMID 31750726) are treatment targets. Parkinson's disease (PMID 10845352) describes the study population. |
+| Graph size | 2,614 nodes, 9 node types, 7,964 relationships and 35 relationship types. |
+| Figure 8b. From disease to intervention | The childhood anxiety study (PMID 23705344) links to a music therapy protocol, its musical activities, provider, setting and dosage. Separate dosage nodes identify the children's music sessions and parent training. |
+| Figure 8c. From intervention to disease | Three protocols combine singing and improvisation, involve a music therapist and take place in an outpatient or clinic setting. Anxiety disorder (PMID 23705344) and chronic pain (PMID 31750726) are treatment targets. Parkinson's disease (PMID 10845352) describes the study population. |
 
 `TREATS` records the intended treatment target. `USED_IN_POPULATION_WITH` records a condition present in the study population. Treatment outcomes are recorded separately.

@@ -39,7 +39,7 @@ def build(directory):
             if key == "conventional_therapy" and flag != "1":
                 continue
             value = row[field]
-            if value is None:
+            if value is None or all(part.strip() in {"", "N/R", "N/A"} for part in str(value).split(";")):
                 continue
             labels = str(value).split(";") if key in MULTIVALUE else [str(value)]
             for label in dict.fromkeys(label.strip() for label in labels):
