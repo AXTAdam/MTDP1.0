@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { downloadArticles, loadDigitalData, type Article } from '../digitalTool'
+import { displayText, downloadArticles, loadDigitalData, type Article } from '../digitalTool'
 
 const props = defineProps<{ pmids: string[] }>()
 const articles = ref<Article[]>([])
@@ -19,7 +19,7 @@ const matched = computed(() => {
   const selected = new Set(props.pmids)
   return articles.value.filter(row => selected.has(row.PMID))
 })
-const details = computed(() => matched.value.flatMap(row => fields.value.map(field => ({ field, value: row[field] ?? '' }))))
+const details = computed(() => matched.value.flatMap(row => fields.value.map(field => ({ field, value: displayText(String(row[field] ?? '')) }))))
 const columns = [{ title: 'Field', key: 'field' }, { title: 'Value', key: 'value' }]
 </script>
 

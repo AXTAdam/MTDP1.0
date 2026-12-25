@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { loadIndexes, matchArticles, type Indexes } from '../digitalTool'
+import { loadIndexes, matchArticles, type Article, type Indexes } from '../digitalTool'
 
 const router = useRouter()
 const indexes = ref<Indexes>({})
+const articles = ref<Article[]>([])
 const loading = ref(true)
 const failed = ref(false)
 const steps = reactive({ MP: 0, MTCT: 0 })
@@ -34,13 +35,17 @@ const options = computed(() => Object.fromEntries(Object.entries(indexes.value).
 async function load() {
   failed.value = false
   loading.value = true
-  try { indexes.value = await loadIndexes() }
+  try {
+    const data = await loadIndexes()
+    indexes.value = data.indexes
+    articles.value = data.articles
+  }
   catch { failed.value = true }
   finally { loading.value = false }
 }
 onMounted(load)
 function submit(system: 'MP' | 'MTCT') {
-  const matches = matchArticles(indexes.value, selections[system])
+  const matches = matchArticles(indexes.value, articles.value, selections[system])
   router.push({ path: system === 'MP' ? '/dtool_detail' : '/dtool_detail2', query: { pmids: matches.join(',') } })
 }
 </script>

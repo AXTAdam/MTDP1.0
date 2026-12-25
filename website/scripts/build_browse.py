@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -81,10 +82,41 @@ def table_path(directory, number):
     return path
 
 
+def arms(value):
+    text = "" if value is None else str(value).strip()
+    parts = re.split(r"(?<=\))\.\s+", text)
+    if len(parts) == 1:
+        return {"": text}
+    result = {}
+    for part in parts:
+        match = re.fullmatch(r"(.+) \(([^()]+)\)", part)
+        if not match or match[2] in result:
+            raise ValueError(f"Invalid group labels: {text}")
+        result[match[2]] = match[1]
+    return result
+
+
+def labels(value):
+    return {
+        name for part in str(value or "").split(";")
+        if (name := part.strip()) and not re.fullmatch(r"(?:N/R|N/A|NA|NAN)(?: \(.+\))?", name, re.I)
+    }
+
+
+def combination_types(row):
+    flags = arms(row["Is Combination Therapy"])
+    groups = arms(row["Combination Therapy Type"])
+    if groups.keys() != flags.keys():
+        raise ValueError(f"Unmatched groups: {row['PMID']}")
+    return {name for group, flag in flags.items() if flag == "1" for name in labels(groups[group])}
+
+
 def display_value(key, value):
     if key in TAG_FIELDS:
         if value is None:
             return []
+        if len(arms(value)) > 1:
+            return [str(value)]
         return [part.strip() for part in str(value).split(";") if part.strip()]
     if key == "combinedwith" and str(value) in {"0", "1"}:
         return int(value)

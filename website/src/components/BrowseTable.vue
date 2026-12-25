@@ -2,6 +2,7 @@
 import { computed, h, onMounted, ref } from 'vue'
 import { NTag, type DataTableColumns, type DataTableFilterState } from 'naive-ui'
 import type { BrowseTable } from '../browse'
+import { displayText, fieldLabels } from '../digitalTool'
 
 type Cell = string | number | string[] | null
 type Row = { pmid: string } & Record<string, Cell>
@@ -15,7 +16,7 @@ async function load() {
   loading.value = true
   failed.value = false
   try {
-    const response = await fetch(import.meta.env.BASE_URL + 'data/' + props.table.file)
+    const response = await fetch(import.meta.env.BASE_URL + 'data/' + props.table.file, { cache: 'no-cache' })
     if (!response.ok) throw new Error(String(response.status))
     rows.value = await response.json()
   } catch {
@@ -32,22 +33,27 @@ function values(cell: Cell | undefined): string[] {
   return cell == null ? [] : [String(cell)]
 }
 
+function filterValues(row: Row, key: string) {
+  const labels = values(row[key]).flatMap(value => fieldLabels(value))
+  if (key === 'combinedwith') return labels.includes('1') ? ['1'] : labels
+  return labels
+}
+
 const columns = computed<DataTableColumns<Row>>(() => props.table.fields.map(field => {
   const options = field.filterable
-    ? [...new Set(rows.value.flatMap(row => values(row[field.key])))].sort()
+    ? [...new Set(rows.value.flatMap(row => filterValues(row, field.key)))].sort()
     : undefined
   return {
     key: field.key,
     title: field.title,
     width: field.width,
     filterOptions: options?.map(value => ({ label: value, value })),
-    filter: options ? (value, row) => values(row[field.key]).includes(String(value)) : undefined,
+    filter: options ? (value, row) => filterValues(row, field.key).includes(String(value)) : undefined,
     render(row) {
       const cell = row[field.key]
-      if (!Array.isArray(cell)) return cell ?? ''
-      return cell.map(text => text === 'N/R' || text === 'N/A'
-        ? text
-        : h(NTag, { size: 'small', type: 'info', bordered: false, class: 'browse-tag' }, () => text))
+      if (!Array.isArray(cell)) return displayText(String(cell ?? ''))
+      return cell.map(displayText).filter(Boolean).map(text => h(NTag,
+        { size: 'small', type: 'info', bordered: false, class: 'browse-tag' }, () => text))
     },
   }
 }))
@@ -56,7 +62,7 @@ function matchesFilters(row: Row) {
   return Object.entries(filters.value).every(([key, selection]) => {
     if (selection == null) return true
     const selected = Array.isArray(selection) ? selection : [selection]
-    return !selected.length || selected.some(value => values(row[key]).includes(String(value)))
+    return !selected.length || selected.some(value => filterValues(row, key).includes(String(value)))
   })
 }
 

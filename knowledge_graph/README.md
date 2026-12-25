@@ -1,6 +1,6 @@
 # MTDP 1.0 knowledge graph
 
-The graph links disease contexts to music intervention protocols, including their activities, providers, settings, dosage and reported outcomes. It covers 325 publications and 278 protocols. Study nodes retain the PubMed identifiers used in the [MTDP data tables](../data/).
+The graph links disease contexts to music intervention protocols, including their activities, providers, settings, dosage and reported outcomes. It covers 325 publications and 281 protocols. Study nodes retain the PubMed identifiers used in the [MTDP data tables](../data/).
 
 ## Load the database
 
@@ -30,7 +30,7 @@ The database dump was created and tested with Neo4j 2026.10.2.
 
 | Query | Expected result |
 | --- | --- |
-| Graph size | 2,614 nodes, 9 node types, 7,964 relationships and 35 relationship types. |
+| Graph size | 2,949 nodes, 9 node types, 8,722 relationships and 35 relationship types. |
 | Figure 8b. From disease to intervention | The childhood anxiety study (PMID 23705344) links to a music therapy protocol, its musical activities, provider, setting and dosage. Separate dosage nodes identify the children's music sessions and parent training. |
 | Figure 8c. From intervention to disease | Three protocols combine singing and improvisation, involve a music therapist and take place in an outpatient or clinic setting. Anxiety disorder (PMID 23705344) and chronic pain (PMID 31750726) are treatment targets. Parkinson's disease (PMID 10845352) describes the study population. |
 

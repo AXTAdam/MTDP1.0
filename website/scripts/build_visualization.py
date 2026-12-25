@@ -4,16 +4,7 @@ from collections import Counter
 from itertools import product
 from pathlib import Path
 
-from build_browse import PUBLIC, read_sheet
-
-
-def labels(value):
-    if value is None:
-        return set()
-    return {
-        label for part in str(value).split(";")
-        if (label := part.strip()) and label.upper() not in {"N/R", "N/A", "NA", "NAN"}
-    }
+from build_browse import PUBLIC, combination_types, labels, read_sheet
 
 
 def distribution(records, field):
@@ -64,8 +55,7 @@ def build(directory):
         {
             "disease": labels(row["Disease_primary category"]),
             "intervention": labels(row["Intervention_Type"]),
-            "combination": labels(row["Combination Therapy Type"])
-            if str(row["Is Combination Therapy"]).strip() == "1" else set(),
+            "combination": combination_types(row),
         }
         for row in articles.values()
     ]

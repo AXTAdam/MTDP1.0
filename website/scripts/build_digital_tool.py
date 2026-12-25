@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from build_browse import PUBLIC, read_sheet
+from build_browse import PUBLIC, arms, combination_types, labels, read_sheet
 
 
 INDEXES = {
@@ -21,10 +21,6 @@ INDEXES = {
     "timing": "Intervention _Node",
     "total_duration": "Study Period",
 }
-MULTIVALUE = {
-    "country", "disease", "conventional_therapy", "intervention_type", "provider",
-    "setting", "strategy", "tech_type", "theme", "timing",
-}
 
 
 def build(directory):
@@ -36,15 +32,12 @@ def build(directory):
         if flag in {"0", "1"}:
             row["Is Combination Therapy"] = int(flag)
         for key, field in INDEXES.items():
-            if key == "conventional_therapy" and flag != "1":
-                continue
-            value = row[field]
-            if value is None or all(part.strip() in {"", "N/R", "N/A"} for part in str(value).split(";")):
-                continue
-            labels = str(value).split(";") if key in MULTIVALUE else [str(value)]
-            for label in dict.fromkeys(label.strip() for label in labels):
-                if label not in {"", "N/R", "N/A"}:
-                    indexes[key].setdefault(label, []).append(pmid)
+            if key == "conventional_therapy":
+                names = combination_types(row)
+            else:
+                names = {label for part in arms(row[field]).values() for label in labels(part)}
+            for name in sorted(names):
+                indexes[key].setdefault(name, []).append(pmid)
     for key, data in {**indexes, "merged_data": list(records.values())}.items():
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         (PUBLIC / "dt" / (key + ".json")).write_bytes(text.encode("utf-8"))

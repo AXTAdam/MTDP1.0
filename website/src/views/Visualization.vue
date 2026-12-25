@@ -106,7 +106,7 @@ const controller = new AbortController()
 const charts: EChartsType[] = []
 
 async function readData<T>(file: string): Promise<T> {
-  const response = await fetch(import.meta.env.BASE_URL + 'data/' + file, { signal: controller.signal })
+  const response = await fetch(import.meta.env.BASE_URL + 'data/' + file, { signal: controller.signal, cache: 'no-cache' })
   if (!response.ok) throw new Error(file)
   return response.json()
 }

@@ -20,7 +20,8 @@ self.addEventListener('fetch', event => {
       if (cached) return cached
     }
     try {
-      const response = await fetch(request)
+      const refresh = request.mode === 'navigate' || request.url.startsWith(scope + 'data/')
+      const response = await fetch(request, refresh ? { cache: 'no-cache' } : undefined)
       if (response.status === 200) await cache.put(request, response.clone())
       return response
     } catch (error) {
